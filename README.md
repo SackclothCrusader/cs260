@@ -88,7 +88,7 @@ For this deliverable I did the following. I checked the box `[x]` and added a de
 
 - [X] **Rented EC2 server** - I completed this part of the deliverable.
 - [X] **Leased domain name** - I completed this part of the deliverable.
-- [X] **Server accessible** from my domain: [https://yourdomainnamehere.click](https://bebored.click) - I completed this part of the deliverable.
+- [X] **Server accessible** from my domain: [https://bebored.click](https://bebored.click) - I completed this part of the deliverable.
 
 ## 🚀 HTML deliverable
 
