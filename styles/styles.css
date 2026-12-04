@@ -6,7 +6,7 @@
     @apply m-0 bg-[#141720] font-sans leading-relaxed text-[#bcc2d4] antialiased;
   }
 
-    h1 {
+  h1 {
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     letter-spacing: -0.02em;
   }
@@ -202,60 +202,15 @@
     @apply mt-1 w-full;
   }
 
-  /* Target #gameboard directly by ID */
   #game-board {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.5rem;
-    padding: 1rem;
-    background-color: #1a1f2b;
-    border: 1px solid #2a3146;
-    border-radius: 0.75rem;
+    @apply grid grid-cols-5 gap-2 rounded-xl border border-[#2a3146] bg-[#1a1f2b] p-4;
   }
 
   #game-board > * {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 4rem;
-    padding: 0.5rem;
-    background-color: #141720;
-    border: 1px solid #2a3146;
-    border-radius: 0.5rem;
-    color: #d4d9eb;
-    text-align: center;
+    @apply flex min-h-16 items-center justify-center rounded-lg border border-[#2a3146] bg-[#141720] p-2 text-center text-[#d4d9eb] transition-colors hover:border-[#5b6696] hover:bg-[#212738] hover:text-[#e2def7];
   }
 
-  #game-board > *:hover {
-    border-color: #5b6696;
-    background-color: #212738;
-    color: #e2def7;
-  }
-
-  /* Target #password directly by ID */
   #password {
-    width: 100%;
-    padding: 0.65rem 0.85rem;
-    background-color: #141720;
-    color: #d4d9eb;
-    border: 1px solid #2a3146;
-    border-radius: 0.5rem;
-    font-size: 0.95rem;
-    transition: border-color 150ms ease, outline-color 150ms ease, background-color 150ms ease;
-  }
-
-  #password::placeholder {
-    color: #7e86a0;
-  }
-
-  #password:hover {
-    border-color: #3c4566;
-  }
-
-  #password:focus {
-    outline: 2px solid rgba(140, 150, 214, 0.35);
-    outline-offset: 1px;
-    border-color: #6d78ab;
-    background-color: #181d29;
+    @apply w-full rounded-lg border border-[#2a3146] bg-[#141720] px-3.5 py-2.5 text-[0.95rem] text-[#d4d9eb] placeholder-[#7e86a0] transition-colors hover:border-[#3c4566] focus:border-[#6d78ab] focus:bg-[#181d29] focus:outline-2 focus:outline-offset-1 focus:outline-[#8c96d6]/35;
   }
 }
