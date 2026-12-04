@@ -70,4 +70,44 @@
   .footer-link {
     @apply text-[#969ed6] no-underline hover:text-[#c7ccf2] hover:underline;
   }
+
+  .board-list {
+    @apply mt-8;
+  }
+
+  .boards-section-title {
+    @apply m-0 mb-4 text-xl font-medium tracking-tight text-[#d4d9eb];
+  }
+
+  .boards-grid {
+    @apply grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .board-card {
+    @apply flex flex-col gap-4 rounded-xl border border-[#282e40] bg-[#1a1f2b] p-5 transition-colors hover:border-[#3c4566];
+  }
+
+  .board-card-header {
+    @apply flex items-baseline justify-between gap-3;
+  }
+
+  .board-card-title {
+    @apply m-0 text-lg font-medium text-[#d8dcf0];
+  }
+
+  .board-progress {
+    @apply m-0 shrink-0 rounded-md bg-[#252b42] px-2.5 py-0.5 text-xs font-medium text-[#969ed6];
+  }
+
+  .mini-board {
+    @apply w-full table-fixed border-collapse;
+  }
+
+  .mini-board td {
+    @apply h-10 border border-[#2a3146] bg-[#141720] text-center align-middle text-xs font-medium text-[#8b93ad];
+  }
+
+  .mini-board td.is-done {
+    @apply border-[#4c5680] bg-[#293152] font-semibold text-[#d8d4f0];
+  }
 }
