@@ -110,4 +110,68 @@
   .mini-board td.is-done {
     @apply border-[#4c5680] bg-[#293152] font-semibold text-[#d8d4f0];
   }
+
+  .create-board-panel {
+    @apply flex flex-col gap-6 rounded-xl border border-[#282e40] bg-[#1a1f2b] p-6;
+  }
+
+  .goals-heading {
+    @apply m-0 text-lg font-medium tracking-tight text-[#d8dcf0];
+  }
+
+  .goal-grid-wrap {
+    @apply w-full overflow-x-auto;
+  }
+
+  .goal-grid {
+    @apply w-full min-w-[36rem] table-fixed border-collapse;
+  }
+
+  .goal-grid td {
+    @apply h-24 border border-[#2a3146] bg-[#141720] p-3 text-center align-middle text-xs leading-snug font-medium text-[#bcc2d4] transition-colors hover:border-[#4c5680] hover:bg-[#232942] hover:text-[#e2def7];
+  }
+
+  .board-maker {
+    @apply flex justify-end pt-1;
+  }
+
+  .quote-banner {
+    @apply m-0 mb-7 rounded-xl border border-[#282e40] bg-[#1a1f2b] px-5 py-3.5 text-sm italic text-[#9ba3bd];
+  }
+
+  .leaderboard {
+    @apply flex flex-col gap-4 rounded-xl border border-[#282e40] bg-[#1a1f2b] p-6;
+  }
+
+  .leaderboard-title {
+    @apply m-0 text-xl font-medium tracking-tight text-[#d8dcf0];
+  }
+
+  .leaderboard-table-wrap {
+    @apply w-full overflow-x-auto rounded-lg border border-[#2a3146];
+  }
+
+  .leaderboard-table {
+    @apply w-full border-collapse text-left text-sm;
+  }
+
+  .leaderboard-table th {
+    @apply border-b border-[#2a3146] bg-[#141720] px-4 py-3 font-medium text-[#969ed6];
+  }
+
+  .leaderboard-table td {
+    @apply border-b border-[#23293a] px-4 py-3 text-[#bcc2d4];
+  }
+
+  .leaderboard-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .leaderboard-table tbody tr:hover td {
+    @apply bg-[#212738] text-[#e2def7];
+  }
+
+  .leaderboard-table td:last-child {
+    @apply font-medium text-[#d8dcf0];
+  }
 }

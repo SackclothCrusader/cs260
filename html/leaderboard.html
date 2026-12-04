@@ -5,92 +5,95 @@
     <!-- Tell browsers not to scale the viewport automatically -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BeBoard HTML</title>
-    <link rel="icon" href="favicon.ico" />
+    <link rel="icon" href="../favicon.ico" />
+    <link rel="stylesheet" href="../styles/output.css" />
   </head>
 
   <body>
     <!-- Use header, main, and footer elements to give semantic structure -->
-    <header>
-      <h1>BeBoard<sup>&reg;</sup></h1>
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="brand-title">
+          BeBoard<sup class="brand-reg">&reg;</sup>
+        </h1>
 
-      <!-- Navigation elements -->
-      <nav>
-        <!-- Menu is a semantic alternative to <ul> that represents an interaction -->
-        <menu>
-            <li><a href="index.html">Play</a></li>
-            <li><a href="create.html">Create</a></li>
-            <li><a href="boards.html">Boards</a></li>
-            <li><a href="leaderboard.html">Leaderboard</a></li>
-            <li><a href="login.html">Login  (Logged in as ...)</a></li>
-        </menu>
-        
-      </nav>  
-
-      <!-- Since we don't have the ability to style we use old style HTML to give some visual formatting -->
-      <hr />
+        <!-- Navigation elements -->
+        <nav>
+          <!-- Menu is a semantic alternative to <ul> that represents an interaction -->
+          <menu class="nav-menu">
+            <li><a href="index.html" class="nav-link">Play</a></li>
+            <li><a href="create.html" class="nav-link">Create</a></li>
+            <li><a href="boards.html" class="nav-link">Boards</a></li>
+            <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+            <li><a href="login.html" class="nav-link">Login (Logged in as ...)</a></li>
+          </menu>
+        </nav>
+      </div>
     </header>
 
-    <main> 
-      <h1>Welcome to BeBoard</h1>
+    <main class="page-main">
+      <h1 class="page-title">Welcome to BeBoard</h1>
 
-      <p>
+      <p class="page-subtitle">
         A gamified method for self improvement.
       </p>
 
-      <p>
+      <p class="quote-banner">
         Quote API placeholder
       </p>
 
       <!-- Websocket Placeholder -->
 
       <section class="leaderboard">
-        <h2>🏆 Leaderboard</h2>
+        <h2 class="leaderboard-title">🏆 Leaderboard</h2>
 
-        <table>
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Player</th>
-              <th>Points</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>🥇 1</td>
-              <td>PlayerOne</td>
-              <td>1,250</td>
-            </tr>
-            <tr>
-              <td>🥈 2</td>
-              <td>PlayerTwo</td>
-              <td>1,100</td>
-            </tr>
-            <tr>
-              <td>🥉 3</td>
-              <td>PlayerThree</td>
-              <td>950</td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>PlayerFour</td>
-              <td>825</td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>PlayerFive</td>
-              <td>700</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="leaderboard-table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Player</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>🥇 1</td>
+                <td>PlayerOne</td>
+                <td>1,250</td>
+              </tr>
+              <tr>
+                <td>🥈 2</td>
+                <td>PlayerTwo</td>
+                <td>1,100</td>
+              </tr>
+              <tr>
+                <td>🥉 3</td>
+                <td>PlayerThree</td>
+                <td>950</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>PlayerFour</td>
+                <td>825</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>PlayerFive</td>
+                <td>700</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
     </main>
 
-
-    <footer>
-      <hr />
+    <footer class="site-footer">
       <span class="text-reset">Author Name(s)</span>
       <br />
-      <a href="https://github.com/SackclothCrusader/cs260">GitHub</a>
+      <h4 class="footer-heading">
+        <a href="https://github.com/SackclothCrusader/cs260" class="footer-link">GitHub</a>
+      </h4>
     </footer>
   </body>
 </html>
