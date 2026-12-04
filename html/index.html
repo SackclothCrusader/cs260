@@ -6,51 +6,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BeBoard HTML</title>
     <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="../styles/output.css">
   </head>
 
   <body>
     <!-- Use header, main, and footer elements to give semantic structure -->
-    <header>
-      <h1>BeBoard<sup>&reg;</sup></h1>
+    <header class="site-header">
+      <div class="header-inner">
+        <h1 class="brand-title">
+          BeBoard<sup class="brand-reg">&reg;</sup>
+        </h1>
 
-      <!-- Navigation elements -->
-      <nav>
-        <!-- Menu is a semantic alternative to <ul> that represents an interaction -->
-        <menu>
-            <li><a href="index.html">Play</a></li>
-            <li><a href="create.html">Create</a></li>
-            <li><a href="boards.html">Boards</a></li>
-            <li><a href="leaderboard.html">Leaderboard</a></li>
-            <li><a href="login.html">Login (Logged in as ...)</a></li>
-        </menu>
-      </nav>  
+        <!-- Navigation elements -->
+        <nav>
+          <!-- Menu is a semantic alternative to <ul> that represents an interaction -->
+          <menu class="nav-menu">
+            <li><a href="index.html" class="nav-link">Play</a></li>
+            <li><a href="create.html" class="nav-link">Create</a></li>
+            <li><a href="boards.html" class="nav-link">Boards</a></li>
+            <li><a href="leaderboard.html" class="nav-link">Leaderboard</a></li>
+            <li><a href="login.html" class="nav-link">Login (Logged in as ...)</a></li>
+          </menu>
+        </nav>
+      </div>
 
-      <!-- Since we don't have the ability to style we use old style HTML to give some visual formatting -->
-      <hr />
+      <hr class="hidden" />
     </header>
 
-    <main>
-      <h1>Welcome to BeBoard</h1>
+    <main class="page-main">
+      <h1 class="page-title">Welcome to BeBoard</h1>
 
-      <p>
+      <p class="page-subtitle">
         A gamified method for self improvement.
       </p>
 
       <div class="game-container">
-        <button id="start-game">Start Game</button>
-        <div id="game-board">
+        <button id="start-game" type="button" class="btn-calm">Start Game</button>
+        <div id="game-board" class="game-board">
           <!-- PLACEHOLDER FOR GAME BOARD -->
-           <img src="/img/BoardPlaceholder.png" alt="Game Board Placeholder" />
+          <img
+            src="/img/BoardPlaceholder.png"
+            alt="Game Board Placeholder"
+            class="board-image"
+          />
         </div>
       </div>
     </main>
 
-    <footer>
-      <hr />
+    <footer class="site-footer">
+      <hr class="hidden" />
       <span class="text-reset">Author Name(s)</span>
-      <br /> 
-      <h4>
-        <a href="https://github.com/SackclothCrusader/cs260">Github Here!</a>
+      <br />
+      <h4 class="footer-heading">
+        <a href="https://github.com/SackclothCrusader/cs260" class="footer-link">Github Here!</a>
       </h4>
     </footer>
   </body>
