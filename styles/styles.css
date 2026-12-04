@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap");
 @import "tailwindcss";
 
 @layer base {
@@ -20,7 +21,7 @@
   .leaderboard-title {
     font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   }
-  
+
   .site-header {
     @apply border-b border-[#272d3d] bg-[#1a1f2b] px-6 pt-5 pb-4;
   }
