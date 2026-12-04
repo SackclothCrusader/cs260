@@ -174,4 +174,16 @@
   .leaderboard-table td:last-child {
     @apply font-medium text-[#d8dcf0];
   }
+
+  .login-card {
+    @apply mx-auto w-full max-w-sm gap-4 p-7;
+  }
+
+  .login-input {
+    @apply w-full rounded-lg border border-[#2a3146] bg-[#141720] px-3.5 py-2.5 text-sm text-[#d4d9eb] placeholder-[#7e86a0] transition-colors focus:border-[#5b6696] focus:outline-2 focus:outline-offset-0 focus:outline-[#8c96d6]/30;
+  }
+
+  .login-btn {
+    @apply mt-1 w-full;
+  }
 }
