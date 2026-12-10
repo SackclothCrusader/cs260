@@ -9,57 +9,80 @@ import { Create } from './create/create';
 import { Login } from './login/login';
 import { Leaderboard } from './leaderboard/leaderboard';
 
-
 export default function App() {
   return (
     <BrowserRouter>
-        <div className="body bg-dark text-light">
-        <header className="container-fluid">
-            <nav className="navbar fixed-top navbar-dark">
-            <div className="navbar-brand">
+      <div className="body bg-dark text-light min-vh-100 d-flex flex-column">
+        <header className="site-header">
+          <div className="header-inner">
+            <nav className="navbar navbar-expand navbar-dark p-0" aria-label="Primary">
+              <div className="navbar-brand me-4">
                 BeBoard<sup>&reg;</sup>
-            </div>
-            <menu className="navbar-nav">
+              </div>
+              <menu className="navbar-nav flex-row flex-wrap gap-2 m-0 p-0">
                 <li className="nav-item">
-                <NavLink className="nav-link" to="play.html">
+                  <NavLink className="nav-link px-2" to="/">
                     Play
-                </NavLink>
+                  </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" to="scores.html">
+                  <NavLink className="nav-link px-2" to="/create">
                     Create
-                </NavLink>
+                  </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" to="about.html">
+                  <NavLink className="nav-link px-2" to="/boards">
                     Boards
-                </NavLink>
+                  </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" to="about.html">
+                  <NavLink className="nav-link px-2" to="/leaderboard">
                     Leaderboard
-                </NavLink>
+                  </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" to="index.html">
+                  <NavLink className="nav-link px-2" to="/login">
                     Login
-                </NavLink>
+                  </NavLink>
                 </li>
-            </menu>
+              </menu>
             </nav>
+          </div>
         </header>
 
-        <main>App components go here</main>
+        <main className="page-main flex-grow-1 w-100">
+          <Routes>
+            <Route path="/" element={<Play />} />
+            <Route path="/boards" element={<Boards />} />
+            <Route path="/create" element={<Create />} />
+            <Route path="/leaderboard" element={<Leaderboard />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
 
-        <footer className="bg-dark text-white-50">
-            <div className="container-fluid">
+        <footer className="site-footer w-100">
+          <div className="d-flex justify-content-between align-items-center">
             <span className="text-reset">Aiden Betzer</span>
-            <a className="text-reset" href="https://github.com/SackclothCrusader/cs260" target="_blank" rel="noopener noreferrer">
-                Source
+            <a
+              className="footer-link"
+              href="https://github.com/SackclothCrusader/cs260"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source
             </a>
-            </div>
+          </div>
         </footer>
-        </div>
+      </div>
     </BrowserRouter>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="container-fluid bg-secondary text-center p-4 rounded">
+      404: Return to sender. Address unknown.
+    </div>
   );
 }
