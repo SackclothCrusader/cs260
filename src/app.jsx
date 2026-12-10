@@ -1,5 +1,5 @@
 import React from 'react';
-import tailwindcss from '@tailwindcss/vite'
+import 'bootstrap/dist/css/bootstrap.min.css';
 import './app.css';
 
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
@@ -17,31 +17,31 @@ export default function App() {
         <header className="container-fluid">
             <nav className="navbar fixed-top navbar-dark">
             <div className="navbar-brand">
-                Simon<sup>&reg;</sup>
+                BeBoard<sup>&reg;</sup>
             </div>
             <menu className="navbar-nav">
                 <li className="nav-item">
-                <NavLink className="nav-link" href="play.html">
+                <NavLink className="nav-link" to="play.html">
                     Play
                 </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" href="scores.html">
+                <NavLink className="nav-link" to="scores.html">
                     Create
                 </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" href="about.html">
+                <NavLink className="nav-link" to="about.html">
                     Boards
                 </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" href="about.html">
+                <NavLink className="nav-link" to="about.html">
                     Leaderboard
                 </NavLink>
                 </li>
                 <li className="nav-item">
-                <NavLink className="nav-link" href="index.html">
+                <NavLink className="nav-link" to="index.html">
                     Login
                 </NavLink>
                 </li>
