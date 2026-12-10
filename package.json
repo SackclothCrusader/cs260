@@ -2,7 +2,11 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
-    "tailwindcss": "^4.3.5"
+    "bootstrap": "^5.3.9",
+    "react": "^19.3.1",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "name": "cs260",
   "version": "1.0.0",
@@ -18,10 +22,13 @@
     "url": "git+ssh://git@github.com/SackclothCrusader/cs260.git"
   },
   "keywords": [],
-  "author": "",
+  "author": "Aiden Betzer",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/SackclothCrusader/cs260/issues"
   },
-  "homepage": "https://github.com/SackclothCrusader/cs260#readme"
+  "homepage": "https://github.com/SackclothCrusader/cs260#readme",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
 }
