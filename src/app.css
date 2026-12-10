@@ -1,0 +1,153 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/* =====================================
+   GLOBAL & BOOTSTRAP OVERRIDES
+===================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-canvas: #141720;
+    --bg-surface: #1a1f2b;
+    --bg-elevated: #252b42;
+    --border-subtle: #282e40;
+    --border-accent: #3c4566;
+    --text-primary: #d4d9eb;
+    --text-secondary: #bcc2d4;
+    --text-muted: #8b93ad;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    font-family: var(--bs-font-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+    line-height: 1.625;
+    color: var(--text-secondary);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3,
+.brand-title,
+.page-title,
+.boards-section-title,
+.board-card-title,
+.goals-heading,
+.leaderboard-title {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+}
+
+/* =====================================
+   TYPOGRAPHY
+===================================== */
+
+.brand-title {
+    margin: 0 0 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.brand-reg {
+    margin-left: 0.125rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #8e97b2;
+}
+
+.page-title {
+    margin: 0 0 0.375rem;
+    font-size: 1.875rem;
+    line-height: 1.25;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.page-subtitle {
+    margin: 0 0 2rem;
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+/* =====================================
+   HEADER & NAVIGATION
+===================================== */
+
+.site-header {
+    width: 100%;
+    padding: 1.25rem 1.5rem 1rem;
+    border-bottom: 1px solid #272d3d;
+    background-color: var(--bg-surface);
+}
+
+.header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: 64rem;
+    margin: 0 auto;
+}
+
+.site-header nav {
+    width: 100%;
+}
+
+.nav-menu,
+.nav-menu.navbar-nav {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem 1rem;
+    width: 100%;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+}
+
+.nav-menu > li,
+.nav-menu .nav-item {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+}
+
+.nav-link {
+    display: inline-block;
+    padding: 0.25rem 0.625rem;
+    border-radius: 0.375rem;
+    color: #9ba3bd;
+    font-size: 0.95rem;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link:focus {
+    background-color: #25283a;
+    color: #d8d4f0;
+}
+
+.nav-link:focus-visible {
+    outline: 2px solid rgb(140 150 214 / 40%);
+    outline-offset: 2px;
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.page-main {
+    max-width: 64rem;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
