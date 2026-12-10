@@ -9,20 +9,20 @@ export function Login() {
         A gamified method for self improvement.
       </p>
 
-      <div class="game-container login-card">
+      <div className="game-container login-card">
         <input
           type="text"
           id="username"
           placeholder="Username"
-          class="login-input"
+          className="login-input"
         />
         <input
           type="password"
           id="password"
           placeholder="Password"
-          class="login-input"
+          className="login-input"
         />
-        <button id="login" type="button" class="btn-calm login-btn">Login</button>
+        <button id="login" type="button" className="btn-calm login-btn">Login</button>
       </div>
     </main>
   );

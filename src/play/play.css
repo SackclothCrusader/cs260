@@ -28,6 +28,17 @@
    GAME CONTAINER & CONTROLS
 ===================================== */
 
+.board-heading {
+    width: 100%;
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #d8dcf0;
+    text-align: left;
+}
+
 .game-container {
     display: flex;
     flex-direction: column;
@@ -65,6 +76,18 @@
 .btn-calm:focus-visible {
     outline: 2px solid rgb(140 150 214 / 45%);
     outline-offset: 2px;
+}
+
+.game-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    padding-top: 0.25rem;
+}
+
+.game-actions #start-game {
+    align-self: flex-end;
 }
 
 /* =====================================

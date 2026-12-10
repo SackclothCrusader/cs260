@@ -1,0 +1,191 @@
+/* =====================================
+   HOME PAGE LAYOUT & TYPOGRAPHY
+===================================== */
+
+.page-main {
+    max-width: 64rem;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+.page-title {
+    margin: 0 0 0.375rem;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 1.875rem;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #d4d9eb;
+}
+
+.page-subtitle {
+    margin: 0 0 2rem;
+    font-size: 1.05rem;
+    color: #8b93ad;
+}
+
+/* =====================================
+   BOARDS SECTION
+===================================== */
+
+.board-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.boards-section-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #d8dcf0;
+}
+
+/* =====================================
+   BOARDS GRID
+===================================== */
+
+.boards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+/* =====================================
+   BOARD CARD
+===================================== */
+
+.board-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border: 1px solid #282e40;
+    border-radius: 0.75rem;
+    background-color: #1a1f2b;
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.board-card:hover {
+    border-color: #454e70;
+    background-color: #1e2432;
+    transform: translateY(-2px);
+}
+
+.board-card:active {
+    transform: translateY(0);
+}
+
+/* =====================================
+   BOARD CARD HEADER
+===================================== */
+
+.board-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.board-card-title {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: #d8dcf0;
+}
+
+.board-progress {
+    flex-shrink: 0;
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #929bb9;
+}
+
+/* =====================================
+   MINI BOARD GRID
+===================================== */
+
+.mini-board {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0.375rem;
+    margin: 0;
+}
+
+.mini-board td {
+    height: 3.25rem;
+    padding: 0.375rem;
+    border: 1px solid #2a3146;
+    border-radius: 0.4rem;
+    background-color: #141720;
+    color: #8b93ad;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+    vertical-align: middle;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+/* =====================================
+   COMPLETED BOARD CELLS
+===================================== */
+
+.mini-board td.is-done {
+    border-color: #6d78ab;
+    background-color: #293152;
+    color: #e6e3fa;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgb(150 158 214 / 20%);
+}
+
+/* =====================================
+   RESPONSIVE LAYOUT
+===================================== */
+
+@media (max-width: 640px) {
+    .page-main {
+        margin: 1.75rem auto;
+        padding: 0 1rem;
+    }
+
+    .boards-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .board-card {
+        padding: 1.125rem;
+        gap: 1rem;
+    }
+
+    .mini-board {
+        border-spacing: 0.3rem;
+    }
+
+    .mini-board td {
+        height: 3rem;
+        font-size: 0.75rem;
+    }
+
+    .board-card-title {
+        font-size: 0.95rem;
+    }
+}
+
+/* =====================================
+   LARGER SCREENS
+===================================== */
+
+@media (min-width: 900px) {
+    .boards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

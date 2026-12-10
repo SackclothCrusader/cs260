@@ -1,4 +1,6 @@
 import React from 'react';
+import './boards.css';
+
 
 export function Boards() {
   return (
