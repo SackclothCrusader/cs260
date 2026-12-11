@@ -1,191 +1,182 @@
-/* =====================================
-   HOME PAGE LAYOUT & TYPOGRAPHY
-===================================== */
-
-.page-main {
-    max-width: 64rem;
-    margin: 2.5rem auto;
-    padding: 0 1.5rem;
+.boards-page {
+  padding: 1.5rem 0;
 }
-
-.page-title {
-    margin: 0 0 0.375rem;
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    font-size: 1.875rem;
-    line-height: 1.25;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: #d4d9eb;
-}
-
-.page-subtitle {
-    margin: 0 0 2rem;
-    font-size: 1.05rem;
-    color: #8b93ad;
-}
-
-/* =====================================
-   BOARDS SECTION
-===================================== */
-
-.board-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.boards-section-title {
-    margin: 0;
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    font-size: 1.25rem;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: #d8dcf0;
-}
-
-/* =====================================
-   BOARDS GRID
-===================================== */
 
 .boards-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
 }
-
-/* =====================================
-   BOARD CARD
-===================================== */
 
 .board-card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.5rem;
-    border: 1px solid #282e40;
-    border-radius: 0.75rem;
-    background-color: #1a1f2b;
-    box-sizing: border-box;
-    cursor: pointer;
-    transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+  background: #1a1f2b;
+  border: 1px solid #2d3548;
+  border-radius: 12px;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.board-card:hover {
-    border-color: #454e70;
-    background-color: #1e2432;
-    transform: translateY(-2px);
+.board-card.is-active-board {
+  border-color: #818cf8;
 }
 
-.board-card:active {
-    transform: translateY(0);
-}
-
-/* =====================================
-   BOARD CARD HEADER
-===================================== */
-
-.board-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
+.board-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
 }
 
 .board-card-title {
-    margin: 0;
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    font-size: 1.05rem;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    color: #d8dcf0;
+  font-size: 1.15rem;
+  margin: 0;
 }
 
-.board-progress {
-    flex-shrink: 0;
-    margin: 0;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: #929bb9;
+.active-badge {
+  font-size: 0.72rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(129, 140, 248, 0.2);
+  color: #a5b4fc;
+  white-space: nowrap;
 }
 
-/* =====================================
-   MINI BOARD GRID
-===================================== */
-
-.mini-board {
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: separate;
-    border-spacing: 0.375rem;
-    margin: 0;
+.board-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+  color: #94a3b8;
 }
 
-.mini-board td {
-    height: 3.25rem;
-    padding: 0.375rem;
-    border: 1px solid #2a3146;
-    border-radius: 0.4rem;
-    background-color: #141720;
-    color: #8b93ad;
-    font-size: 0.8rem;
-    font-weight: 500;
-    text-align: center;
-    vertical-align: middle;
-    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+.board-card-actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: auto;
 }
 
-/* =====================================
-   COMPLETED BOARD CELLS
-===================================== */
-
-.mini-board td.is-done {
-    border-color: #6d78ab;
-    background-color: #293152;
-    color: #e6e3fa;
-    font-weight: 600;
-    box-shadow: inset 0 0 0 1px rgb(150 158 214 / 20%);
+.btn-play-board,
+.btn-edit-board {
+  flex: 1;
 }
 
-/* =====================================
-   RESPONSIVE LAYOUT
-===================================== */
+/* Edit Modal */
+.edit-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 12, 18, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.edit-modal-card {
+  background: #1a1f2b;
+  border: 1px solid #2d3548;
+  border-radius: 14px;
+  width: min(820px, 100%);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.edit-modal-header,
+.edit-modal-footer {
+  padding: 1rem 1.5rem;
+  background: #141720;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.edit-modal-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.btn-close-modal {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.edit-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  padding: 1.25rem 1.5rem 0.5rem;
+}
+
+.edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.edit-field input,
+.edit-field textarea {
+  background: #141720;
+  color: #f8fafc;
+  border: 1px solid #2d3548;
+  border-radius: 8px;
+  padding: 0.5rem 0.65rem;
+  font-size: 0.9rem;
+}
+
+.edit-squares-section {
+  padding: 1rem 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.edit-squares-section h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.edit-squares-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.edit-square-row {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 0.65rem;
+  background: #141720;
+  border: 1px solid #262e40;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+
+.edit-square-index {
+  font-weight: 600;
+  color: #94a3b8;
+  padding-top: 0.4rem;
+}
+
+.edit-square-inputs {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.75rem;
+}
 
 @media (max-width: 640px) {
-    .page-main {
-        margin: 1.75rem auto;
-        padding: 0 1rem;
-    }
-
-    .boards-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
-    }
-
-    .board-card {
-        padding: 1.125rem;
-        gap: 1rem;
-    }
-
-    .mini-board {
-        border-spacing: 0.3rem;
-    }
-
-    .mini-board td {
-        height: 3rem;
-        font-size: 0.75rem;
-    }
-
-    .board-card-title {
-        font-size: 0.95rem;
-    }
-}
-
-/* =====================================
-   LARGER SCREENS
-===================================== */
-
-@media (min-width: 900px) {
-    .boards-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .edit-square-inputs {
+    grid-template-columns: 1fr;
+  }
 }
