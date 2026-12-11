@@ -171,3 +171,122 @@ css
         font-size: 0.72rem;
     }
 }
+
+.play-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.board-sidebar {
+  background: #1a1f2b;
+  padding: 1.25rem;
+  border-radius: 12px;
+}
+
+.game-board {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.board-tile {
+  aspect-ratio: 1 / 1;
+  padding: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  text-align: center;
+  background: #141720;
+  color: #e2e8f0;
+  border: 1px solid #2d3548;
+  border-radius: 6px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s, transform 0.15s, background-color 0.15s;
+}
+
+.board-tile:hover {
+  border-color: #818cf8;
+}
+
+.board-tile.is-selected {
+  border: 2px solid #818cf8;
+  background: #23293a;
+}
+
+.board-tile.is-completed {
+  background: rgba(52, 211, 153, 0.15);
+  border-color: #34d399;
+  color: #a7f3d0;
+  text-decoration: line-through;
+}
+
+.square-focus-panel {
+  background: #1a1f2b;
+  padding: 2rem;
+  border-radius: 12px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.focus-meta {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.square-badge,
+.status-badge {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #141720;
+  color: #94a3b8;
+}
+
+.status-badge {
+  background: rgba(52, 211, 153, 0.15);
+  color: #34d399;
+}
+
+.focus-title {
+  font-size: 1.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.focus-instructions {
+  flex: 1;
+  line-height: 1.6;
+  color: #cbd5e1;
+}
+
+.focus-actions {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #2d3548;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-complete:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .play-layout {
+    grid-template-columns: 1fr;
+  }
+}
