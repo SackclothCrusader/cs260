@@ -130,9 +130,9 @@ For this deliverable I did the following. I checked the box `[x]` and added a de
 
 For this deliverable I did the following. I checked the box `[x]` and added a description for things I completed.
 
-- [ ] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
-- [ ] **All functionality implemented or mocked out** - I did not complete this part of the deliverable.
-- [ ] **Hooks** - I did not complete this part of the deliverable.
+- [X] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
+- [X] **All functionality implemented or mocked out** - The create page was turned into an about page, because create functionality was added to the boards page instead. Play allows users to fill out boards and resent them when done. The boards age allows users to select different boards and modify them if they own them. The leaderboard updates from localstorage. Login does a simple local storage without saving passwords.
+- [X] **Hooks** - useState in the play.jsx file for initialization (and in many other files). useEffect is also used in play.jsx for the floating score addition animation. 
 
 ## 🚀 Service deliverable
 
