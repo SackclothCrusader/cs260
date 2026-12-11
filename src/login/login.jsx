@@ -2,10 +2,10 @@ import React from 'react';
 
 export function Login() {
   return (
-    <main class="page-main">
-      <h1 class="page-title">Welcome to BeBoard</h1>
+    <main className="page-main">
+      <h1 className="page-title">Welcome to BeBoard</h1>
 
-      <p class="page-subtitle">
+      <p className="page-subtitle">
         A gamified method for self improvement.
       </p>
 

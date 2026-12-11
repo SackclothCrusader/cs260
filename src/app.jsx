@@ -4,9 +4,9 @@ import './app.css';
 
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
 import { AppProvider, useApp } from './context/content';
+import { About } from './about/about';
 import { Boards } from './boards/boards';
 import { Play } from './play/play';
-import { Create } from './create/create';
 import { Login } from './login/login';
 import { Leaderboard } from './leaderboard/leaderboard';
 
@@ -23,13 +23,13 @@ function AppShell() {
             </div>
               <menu className="navbar-nav flex-row flex-wrap gap-2 m-0 p-0">
                 <li className="nav-item">
-                  <NavLink className="nav-link px-2" to="/">
-                    Play
+                  <NavLink className="nav-link px-2" to="/about">
+                    About
                   </NavLink>
                 </li>
                 <li className="nav-item">
-                  <NavLink className="nav-link px-2" to="/create">
-                    Create
+                  <NavLink className="nav-link px-2" to="/">
+                    Play
                   </NavLink>
                 </li>
                 <li className="nav-item">
@@ -58,9 +58,9 @@ function AppShell() {
 
       <main className="page-main flex-grow-1 w-100">
         <Routes>
+          <Route path="/about" element={<About />} />
           <Route path="/" element={<Play />} />
           <Route path="/boards" element={<Boards />} />
-          <Route path="/create" element={<Create />} />
           <Route path="/leaderboard" element={<Leaderboard />} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<NotFound />} />

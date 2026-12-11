@@ -3,24 +3,24 @@ import './leaderboard.css';
 
 export function Leaderboard() {
   return (
-    <main class="page-main">
-      <h1 class="page-title">Welcome to BeBoard</h1>
+    <main className="page-main">
+      <h1 className="page-title">Welcome to BeBoard</h1>
 
-      <p class="page-subtitle">
+      <p className="page-subtitle">
         A gamified method for self improvement.
       </p>
 
-      <p class="quote-banner">
+      <p className="quote-banner">
         Quote API placeholder
       </p>
 
       {/* Websocket Placeholder */}
 
-      <section class="leaderboard">
-        <h2 class="leaderboard-title">🏆 Leaderboard</h2>
+      <section className="leaderboard">
+        <h2 className="leaderboard-title">🏆 Leaderboard</h2>
 
-        <div class="leaderboard-table-wrap">
-          <table class="leaderboard-table">
+        <div className="leaderboard-table-wrap">
+          <table className="leaderboard-table">
             <thead>
               <tr>
                 <th>Rank</th>
