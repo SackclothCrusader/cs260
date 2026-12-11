@@ -88,55 +88,70 @@ export function AppProvider({ children }) {
   const selectBoard = (boardId) => setActiveBoardId(boardId);
 
   // Play Page: mark a square complete and update the user's score
-  const completeSquare = (boardId, squareId) => {
-    let wasNewlyCompleted = false;
+  const completeSquare = (boardId, squareId, pointsEarned) => { const playerName = currentUser?.username || 'Guest';
 
-    setBoards((prevBoards) =>
-        prevBoards.map((board) => {
-        if (board.id !== boardId) return board;
+  setBoards((prevBoards) => { let wasCompleted = false;
 
-        const cooldownMs = (board.completionTimeSeconds ?? 60) * 1000;
-        const now = Date.now();
-        const boardCoolingDown =
-            cooldownMs > 0 &&
-            board.lastCompletedAt != null &&
-            now - board.lastCompletedAt < cooldownMs;
+  const updatedBoards = prevBoards.map((board) => {
+    if (board.id !== boardId) return board;
 
-        if (boardCoolingDown) {
-            return board;
-        }
+    const cooldownMs = (board.completionTimeSeconds ?? 60) * 1000;
+    const now = Date.now();
 
-        const targetSquare = board.squares.find((sq) => sq.id === squareId);
-        if (!targetSquare || targetSquare.completed) {
-            return board;
-        }
+    const boardCoolingDown =
+      cooldownMs > 0 &&
+      board.lastCompletedAt != null &&
+      now - board.lastCompletedAt < cooldownMs;
 
-        wasNewlyCompleted = true;
-        return {
-            ...board,
-            lastCompletedAt: now,
-            squares: board.squares.map((sq) =>
-            sq.id === squareId ? { ...sq, completed: true } : sq
-            ),
-        };
-        })
+    if (boardCoolingDown) return board;
+
+    const targetSquare = board.squares.find(
+      (sq) => sq.id === squareId
     );
 
-    if (wasNewlyCompleted) {
-        const playerName = currentUser?.username || 'Guest';
-        setScores((prevScores) => {
-        const existing = prevScores.find((s) => s.username === playerName);
-        if (existing) {
-            return prevScores.map((s) =>
-            s.username === playerName ? { ...s, score: s.score + 100 } : s
-            );
-        }
-        return [...prevScores, { username: playerName, score: 100 }];
-        });
-    }
+    if (!targetSquare || targetSquare.completed) return board;
+
+    wasCompleted = true;
+
+    return {
+      ...board,
+      lastCompletedAt: now,
+      squares: board.squares.map((sq) =>
+        sq.id === squareId
+          ? { ...sq, completed: true }
+          : sq
+      ),
     };
+  });
+
+  if (wasCompleted && pointsEarned > 0) {
+    setScores((prevScores) => {
+      const existing = prevScores.find(
+        (s) => s.username === playerName
+      );
+
+      if (existing) {
+        return prevScores.map((s) =>
+          s.username === playerName
+            ? { ...s, score: s.score + pointsEarned }
+            : s
+        );
+      }
+
+      return [
+        ...prevScores,
+        { username: playerName, score: pointsEarned },
+      ];
+    });
+  }
+
+  return updatedBoards;
+
+
+  }); };
 
   const activeBoard = boards.find((b) => b.id === activeBoardId) || boards[0];
+
 
   // Leaderboard Page: sorted highest score first
   const leaderboard = [...scores].sort((a, b) => b.score - a.score);

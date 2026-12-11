@@ -171,7 +171,7 @@ export function Play() {
 
     const completionTime = Date.now();
     setNow(completionTime);
-    completeSquare(activeBoard.id, focusedSquare.id);
+    completeSquare(activeBoard.id, focusedSquare.id, pointsAdded);
 
     if (pointsAdded > 0) {
       setFloatingGain({ id: completionTime, points: pointsAdded });

@@ -1,63 +1,101 @@
-import React from 'react';
-import './leaderboard.css';
+import React, { useState, useEffect } from 'react'; import './leaderboard.css';
 
-export function Leaderboard() {
-  return (
-    <main className="page-main">
-      <h1 className="page-title">Welcome to BeBoard</h1>
+export function Leaderboard() { const [scores, setScores] = useState([]);
 
-      <p className="page-subtitle">
-        A gamified method for self improvement.
-      </p>
+useEffect(() => { const updateLeaderboard = () => { try { const storedScores = localStorage.getItem('beboard_scores');
 
-      <p className="quote-banner">
-        Quote API placeholder
-      </p>
+    if (!storedScores) {
+      setScores([]);
+      return;
+    }
 
-      {/* Websocket Placeholder */}
+    const parsedScores = JSON.parse(storedScores);
 
-      <section className="leaderboard">
-        <h2 className="leaderboard-title">🏆 Leaderboard</h2>
+    if (!Array.isArray(parsedScores)) {
+      setScores([]);
+      return;
+    }
 
-        <div className="leaderboard-table-wrap">
-          <table className="leaderboard-table">
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Player</th>
-                <th>Points</th>
+    const sortedScores = parsedScores
+      .filter(
+        player =>
+          typeof player.username === 'string' &&
+          typeof player.score === 'number' &&
+          Number.isFinite(player.score)
+      )
+      .sort((a, b) => b.score - a.score);
+
+    setScores(sortedScores);
+  } catch (error) {
+    console.error('Failed to load leaderboard scores:', error);
+    setScores([]);
+  }
+};
+
+// Initial update
+updateLeaderboard();
+
+// Refresh every second
+const interval = setInterval(updateLeaderboard, 1000);
+
+return () => clearInterval(interval);
+
+
+}, []);
+
+const getRank = (index) => { const medals = ['🥇', '🥈', '🥉'];
+
+return medals[index]
+  ? `${medals[index]} ${index + 1}`
+  : index + 1;
+
+
+};
+
+return ( <main className="page-main"> <h1 className="page-title">Welcome to BeBoard</h1>
+
+  <p className="page-subtitle">
+    A gamified method for self improvement.
+  </p>
+
+  <p className="quote-banner">
+    Quote API placeholder
+  </p>
+
+  {/* Websocket Placeholder */}
+
+  <section className="leaderboard">
+    <h2 className="leaderboard-title">🏆 Leaderboard</h2>
+
+    <div className="leaderboard-table-wrap">
+      <table className="leaderboard-table">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Points</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {scores.length > 0 ? (
+            scores.map((player, index) => (
+              <tr key={player.username}>
+                <td>{getRank(index)}</td>
+                <td>{player.username}</td>
+                <td>{player.score.toLocaleString()}</td>
               </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>🥇 1</td>
-                <td>PlayerOne</td>
-                <td>1,250</td>
-              </tr>
-              <tr>
-                <td>🥈 2</td>
-                <td>PlayerTwo</td>
-                <td>1,100</td>
-              </tr>
-              <tr>
-                <td>🥉 3</td>
-                <td>PlayerThree</td>
-                <td>950</td>
-              </tr>
-              <tr>
-                <td>4</td>
-                <td>PlayerFour</td>
-                <td>825</td>
-              </tr>
-              <tr>
-                <td>5</td>
-                <td>PlayerFive</td>
-                <td>700</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-  );
-}
+            ))
+          ) : (
+            <tr>
+              <td colSpan="3">No scores available.</td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+
+); }
