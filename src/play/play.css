@@ -290,3 +290,56 @@ css
     grid-template-columns: 1fr;
   }
 }
+
+.board-score-header {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 0.75rem;
+}
+
+.floating-score-gain {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #34d399;
+  font-weight: 700;
+  font-size: 1rem;
+  pointer-events: none;
+  animation: floatUpFade 1.2s ease-out forwards;
+}
+
+@keyframes floatUpFade {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 4px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px);
+  }
+}
+
+.board-congrats {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid #34d399;
+  border-radius: 10px;
+  padding: 1.25rem;
+  color: #ecfdf5;
+}
+
+.board-congrats h4 {
+  margin-bottom: 0.5rem;
+  color: #34d399;
+}
+
+.board-congrats p {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+.congrats-note {
+  font-size: 0.85rem;
+  color: #a7f3d0;
+  margin-bottom: 0;
+}
