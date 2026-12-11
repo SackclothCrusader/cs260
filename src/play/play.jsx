@@ -196,7 +196,6 @@ export function Play() {
         <div>
           <h1 className="page-title">{activeBoard.title}</h1>
           <p className="page-subtitle">
-            Playing as <strong>{currentUser?.username || 'Guest'}</strong> &bull;{' '}
             {completedCount} / {activeBoard.squares.length} Completed &bull;{' '}
             <span className="completion-time-label">
               Board Cooldown: {cooldownSeconds}s
@@ -217,91 +216,99 @@ export function Play() {
             <h3 className="board-heading">Score: {boardScore}</h3>
           </div>
 
-          {allSquaresCompleted ? (
-            <div className="board-congrats">
-              <h4>Congratulations!</h4>
-              <p>
-                You completed every square on <strong>{activeBoard.title}</strong> and
-                earned <strong>{boardScore}</strong> points on this board.
-              </p>
-              <p className="congrats-note">
-                Your account points stay saved when you reset the board.
-              </p>
-            </div>
-          ) : (
-            <div
-              id="game-board"
-              className="game-board"
-              style={{
-                gridTemplateColumns: `repeat(${activeBoard.size}, minmax(0, 1fr))`,
-              }}
-            >
-              {activeBoard.squares.map((square) => {
-                const isSelected = square.id === focusedSquare.id;
-                return (
-                  <button
-                    key={square.id}
-                    type="button"
-                    onClick={() => setSelectedSquareId(square.id)}
-                    className={`board-tile ${isSelected ? 'is-selected' : ''} ${
-                      square.completed ? 'is-completed' : ''
-                    }`}
-                  >
-                    <span className="tile-title">{square.title}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          <div
+            id="game-board"
+            className="game-board"
+            style={{
+              gridTemplateColumns: `repeat(${activeBoard.size}, minmax(0, 1fr))`,
+            }}
+          >
+            {activeBoard.squares.map((square) => {
+              const isSelected = square.id === focusedSquare.id;
+
+              return (
+                <button
+                  key={square.id}
+                  type="button"
+                  onClick={() => setSelectedSquareId(square.id)}
+                  className={`board-tile ${isSelected ? 'is-selected' : ''} ${
+                    square.completed ? 'is-completed' : ''
+                  }`}
+                >
+                  <span className="tile-title">{square.title}</span>
+                </button>
+              );
+            })}
+          </div>
         </aside>
 
         {/* Focused Square Detail Panel */}
         <section className="square-focus-panel">
           <div className="focus-card">
-            <div className="focus-meta">
-              <span className="square-badge">
-                Square #{focusedSquare.id + 1}
-              </span>
-              {!allSquaresCompleted && boardCoolingDown && (
-                <span className="status-badge">
-                  Next square in {formatRemainingTime(msUntilNextCompletion)}
-                </span>
-              )}
-              {focusedSquare.completed && (
-                <span className="status-badge">Completed</span>
-              )}
-            </div>
+            {allSquaresCompleted ? (
+              <>
+                <div className="board-congrats">
+                  <h4>Congratulations!</h4>
+                  <p>
+                    You completed every square on{' '}
+                    <strong>{activeBoard.title}</strong> and earned{' '}
+                    <strong>{boardScore}</strong> points on this board.
+                  </p>
+                  <p className="congrats-note">
+                    Your account points stay saved when you reset the board.
+                  </p>
+                </div>
 
-            <h2 className="focus-title">{focusedSquare.title}</h2>
+                <div className="focus-actions">
+                  <button
+                    type="button"
+                    className="btn-calm btn-reset"
+                    onClick={handleResetBoard}
+                  >
+                    Reset Board
+                  </button>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="focus-meta">
+                  <span className="square-badge">
+                    Square #{focusedSquare.id + 1}
+                  </span>
 
-            <div className="focus-instructions">
-              <h4>Instructions</h4>
-              <p>
-                {focusedSquare.instructions ||
-                  'No additional instructions provided for this square.'}
-              </p>
-            </div>
+                  {boardCoolingDown && (
+                    <span className="status-badge">
+                      Next square in {formatRemainingTime(msUntilNextCompletion)}
+                    </span>
+                  )}
 
-            <div className="focus-actions">
-              {allSquaresCompleted ? (
-                <button
-                  type="button"
-                  className="btn-calm btn-reset"
-                  onClick={handleResetBoard}
-                >
-                  Reset Board
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  className="btn-calm btn-complete"
-                  onClick={handleComplete}
-                  disabled={isCompleteDisabled}
-                >
-                  {getCompleteLabel()}
-                </button>
-              )}
-            </div>
+                  {focusedSquare.completed && (
+                    <span className="status-badge">Completed</span>
+                  )}
+                </div>
+
+                <h2 className="focus-title">{focusedSquare.title}</h2>
+
+                <div className="focus-instructions">
+                  <h4>Instructions</h4>
+                  <p>
+                    {focusedSquare.instructions ||
+                      'No additional instructions provided for this square.'}
+                  </p>
+                </div>
+
+                <div className="focus-actions">
+                  <button
+                    type="button"
+                    className="btn-calm btn-complete"
+                    onClick={handleComplete}
+                    disabled={isCompleteDisabled}
+                  >
+                    {getCompleteLabel()}
+                  </button>
+                </div>
+              </>
+            )}
           </div>
         </section>
       </div>

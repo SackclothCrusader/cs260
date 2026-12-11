@@ -147,7 +147,7 @@ export function Boards() {
           aria-modal="true"
           aria-label="Edit Board"
         >
-          <form className="edit-modal-card" onSubmit={handleSaveEdit} noValidate>
+          <form className="edit-modal-card" onSubmit={handleSaveEdit}>
             <div className="edit-modal-header">
               <h2>Edit Board</h2>
               <button

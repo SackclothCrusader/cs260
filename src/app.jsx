@@ -21,34 +21,38 @@ function AppShell() {
             <div className="navbar-brand me-4">
               BeBoard<sup>&reg;</sup>
             </div>
-            <menu className="navbar-nav flex-row flex-wrap gap-2 m-0 p-0">
-              <li className="nav-item">
-                <NavLink className="nav-link px-2" to="/">
-                  Play
-                </NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link px-2" to="/create">
-                  Create
-                </NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link px-2" to="/boards">
-                  Boards
-                </NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link px-2" to="/leaderboard">
-                  Leaderboard
-                </NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink className="nav-link px-2" to="/login">
-                  {currentUser ? currentUser.username : 'Login'}
-                </NavLink>
-              </li>
-            </menu>
-          </nav>
+              <menu className="navbar-nav flex-row flex-wrap gap-2 m-0 p-0">
+                <li className="nav-item">
+                  <NavLink className="nav-link px-2" to="/">
+                    Play
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link px-2" to="/create">
+                    Create
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link px-2" to="/boards">
+                    Boards
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link px-2" to="/leaderboard">
+                    Leaderboard
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink className="nav-link px-2" to="/login">
+                    {currentUser ? currentUser.username : 'Login'}
+                  </NavLink>
+                </li>
+              </menu>
+            </nav>
+
+            <div className="header-user text-end">
+              Playing as <strong>{currentUser?.username || 'Guest'}</strong>
+            </div>
         </div>
       </header>
 
