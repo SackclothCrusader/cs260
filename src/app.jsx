@@ -3,7 +3,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import './app.css';
 
 import { BrowserRouter, NavLink, Route, Routes } from 'react-router-dom';
-import { AppProvider, useApp } from './context/content';
+import { AppProvider, useApp } from './context/AppContext';
 import { About } from './about/about';
 import { Boards } from './boards/boards';
 import { Play } from './play/play';

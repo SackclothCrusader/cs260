@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { useApp } from '../context/content';
+import { useApp } from '../context/AppContext';
 import './play.css';
 
 function calculateScoreAndBingos(squares, size) {

@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useApp } from '../context/content';
+import { useApp } from '../context/AppContext';
 import './boards.css';
 
 export function Boards() {
-  const { boards, activeBoard, selectBoard, updateBoard, createEmptyBoard } =
+  const { boards, activeBoard, selectBoard, updateBoard, createEmptyBoard, currentUser } =
     useApp();
   const navigate = useNavigate();
 
@@ -77,7 +77,7 @@ export function Boards() {
     <section className="boards-page">
       <div className="boards-header">
         <div>
-          <h1 className="page-title">Bingo Boards</h1>
+          <h1 className="page-title">Boards of Becoming</h1>
           <p className="page-subtitle">
             Choose a board to play or edit its settings and squares.
           </p>
@@ -95,6 +95,7 @@ export function Boards() {
       <div className="boards-grid">
         {boards.map((board) => {
           const isActive = activeBoard?.id === board.id;
+          const isOwner = currentUser && board.author === currentUser.username;
           const completedCount = board.squares.filter((sq) => sq.completed).length;
           const cooldown = board.completionTimeSeconds ?? 60;
 
@@ -127,14 +128,18 @@ export function Boards() {
                 >
                   Play
                 </button>
-                <button
-                  type="button"
-                  className="btn-calm btn-edit-board"
-                  onClick={() => handleOpenEdit(board)}
-                >
-                  Edit
-                </button>
+
+                {isOwner && (
+                  <button
+                    type="button"
+                    className="btn-calm btn-edit-board"
+                    onClick={() => handleOpenEdit(board)}
+                  >
+                    Edit
+                  </button>
+                )}
               </div>
+
             </article>
           );
         })}
