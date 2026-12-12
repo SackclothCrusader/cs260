@@ -5,7 +5,7 @@ const app = express();
 const cookieParser = require('cookie-parser');
 const bcrypt = require('bcryptjs');
 const { v4: uuid } = require('uuid');
-const AUTH_COOKIE_NAME = 'beboard_token';
+const AUTH_COOKIE_NAME = 'auth_token';
 
 // Use port 4000 for local development
 const port = process.argv.length > 2 ? process.argv[2] : 4000;

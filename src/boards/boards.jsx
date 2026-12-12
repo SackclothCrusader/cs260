@@ -73,11 +73,6 @@ export function Boards() {
         // Keep context/localStorage boards if backend is not yet reachable
       }
     }
-
-    fetchBoardsFromService();
-    return () => {
-      active = false;
-    };
   }, [currentUser]);
 
   const visibleBoards = useMemo(() => {
@@ -242,28 +237,7 @@ export function Boards() {
     };
 
     updateBoard(editingBoardId, patchPayload);
-
-    if (isSignedInUser) {
-      // TODO (Database): Persist updated signed-in user board fields in the server database.
-      try {
-        const res = await fetch(`/api/boards/${editingBoardId}`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify(patchPayload),
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.board) {
-            setServerBoards((prev) =>
-              prev.map((b) => (b.id === editingBoardId ? data.board : b))
-            );
-          }
-        }
-      } catch (error) {
-        console.error('Failed to update signed-in board on server:', error);
-      }
-    } else {
+      //TODO: database board storage here
       // Guest boards stay in localStorage only
       setGuestBoards((prev) => {
         const next = prev.map((b) =>
@@ -274,7 +248,6 @@ export function Boards() {
         writeGuestBoardsToStorage(next);
         return next;
       });
-    }
 
     setEditingBoardId(null);
     setDraftSquares([]);

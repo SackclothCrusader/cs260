@@ -49,10 +49,8 @@ export function Login() {
 
       login(data.user?.username || cleanUsername);
       navigate('/boards');
-    } catch {
-      // Fallback to local state/storage if the backend service is not running
-      login(cleanUsername);
-      navigate('/boards');
+    } catch (error) {
+      setError('Unable to connect to the server. Please try again later.');
     } finally {
       setSubmitting(false);
     }
