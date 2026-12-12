@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const express = require('express');
 const app = express();
 const cookieParser = require('cookie-parser');
@@ -38,6 +40,55 @@ function attachCurrentUser(req, res, next) {
 }
 
 app.use(attachCurrentUser);
+
+// Get a random inspirational quote
+app.get('/api/quote', async (req, res) => {
+  const apiKey = process.env.API_NINJAS_KEY;
+
+  if (!apiKey) {
+    console.error('API_NINJAS_KEY is not configured');
+
+    return res.status(500).json({
+      error: 'Quote service is not configured',
+    });
+  }
+
+  try {
+    const response = await fetch(
+      'https://api.api-ninjas.com/v2/randomquotes?category=wisdom,inspirational',
+      {
+        method: 'GET',
+        headers: {
+          'X-Api-Key': apiKey,
+        },
+      }
+    );
+
+    if (!response.ok) {
+      console.error('API Ninjas returned:', response.status);
+
+      return res.status(502).json({
+        error: 'Unable to retrieve quote',
+      });
+    }
+
+    const data = await response.json();
+    const firstQuote = Array.isArray(data) ? data[0] : data;
+
+    return res.json({
+      quote: firstQuote?.quote || null,
+      author: firstQuote?.author || null,
+    });
+
+  } catch (error) {
+    console.error('Quote request failed:', error);
+
+    return res.status(500).json({
+      error: 'Internal server error',
+    });
+  }
+});
+
 
 app.post('/api/auth/register', async (req, res) => {
   const username = String(req.body?.username || '').trim();
