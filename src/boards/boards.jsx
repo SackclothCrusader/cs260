@@ -59,21 +59,41 @@ export function Boards() {
     let active = true;
 
     async function fetchBoardsFromService() {
+      if (!isSignedInUser) {
+        setServerBoards([]);
+        return;
+      }
+
       try {
         const res = await fetch('/api/boards', {
           method: 'GET',
           credentials: 'include',
         });
-        if (!res.ok) return;
+
+        if (!res.ok) {
+          if (res.status === 401 && active) {
+            setServerBoards([]);
+          }
+          return;
+        }
+
         const data = await res.json();
+
         if (active && Array.isArray(data.boards)) {
           setServerBoards(data.boards);
         }
-      } catch {
-        // Keep context/localStorage boards if backend is not yet reachable
+      } catch (error) {
+        console.error('Failed to fetch boards:', error);
       }
     }
-  }, [currentUser]);
+
+    fetchBoardsFromService();
+
+    return () => {
+      active = false;
+    };
+  }, [isSignedInUser]);
+
 
   const visibleBoards = useMemo(() => {
     const contextBoards = Array.isArray(boards) ? boards : [];
@@ -237,7 +257,28 @@ export function Boards() {
     };
 
     updateBoard(editingBoardId, patchPayload);
-      //TODO: database board storage here
+
+    if (isSignedInUser) {
+      // TODO (Database): Persist updated signed-in user board fields in the server database.
+      try {
+        const res = await fetch(`/api/boards/${editingBoardId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(patchPayload),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.board) {
+            setServerBoards((prev) =>
+              prev.map((b) => (b.id === editingBoardId ? data.board : b))
+            );
+          }
+        }
+      } catch (error) {
+        console.error('Failed to update signed-in board on server:', error);
+      }
+    } else {
       // Guest boards stay in localStorage only
       setGuestBoards((prev) => {
         const next = prev.map((b) =>
@@ -248,6 +289,7 @@ export function Boards() {
         writeGuestBoardsToStorage(next);
         return next;
       });
+    }
 
     setEditingBoardId(null);
     setDraftSquares([]);

@@ -20,6 +20,7 @@ app.use(cookieParser());
 // Replace with your database or persistent store as you expand endpoints
 const users = new Map(); // username -> { id, username, passwordHash }
 const sessions = new Map(); // token -> { username, createdAt }
+const boards = new Map(); // boardId -> { id, name, owner, createdAt }
 
 function cookieOptions() {
   return {
@@ -40,6 +41,179 @@ function attachCurrentUser(req, res, next) {
 }
 
 app.use(attachCurrentUser);
+
+
+function getUserBoards(username) {
+  if (!boards.has(username)) {
+    boards.set(username, new Map());
+  }
+
+  return boards.get(username);
+}
+
+function requireAuth(req, res, next) {
+  if (!req.sessionUser) {
+    return res.status(401).json({
+      error: 'Authentication required.',
+    });
+  }
+
+  next();
+}
+
+
+app.get('/api/boards', requireAuth, (req, res) => {
+  const userBoards = getUserBoards(req.sessionUser.username);
+
+  return res.json({
+    boards: Array.from(userBoards.values()),
+  });
+});
+
+app.post('/api/boards', requireAuth, (req, res) => {
+  const body = req.body || {};
+
+  const title = String(body.title || '').trim();
+
+  if (!title) {
+    return res.status(400).json({
+      error: 'Board title is required.',
+    });
+  }
+
+  if (!Array.isArray(body.squares) || body.squares.length === 0) {
+    return res.status(400).json({
+      error: 'A board must contain at least one square.',
+    });
+  }
+
+  if (body.squares.length > 900) {
+    return res.status(400).json({
+      error: 'A board cannot contain more than 900 squares.',
+    });
+  }
+
+  const size = Number(body.size);
+
+  if (
+    !Number.isInteger(size) ||
+    size < 2 ||
+    size > 30 ||
+    body.squares.length !== size * size
+  ) {
+    return res.status(400).json({
+      error: 'Invalid board dimensions.',
+    });
+  }
+
+  const completionTimeSeconds = Number(
+    body.completionTimeSeconds ?? 60
+  );
+
+  if (
+    !Number.isInteger(completionTimeSeconds) ||
+    completionTimeSeconds < 0 ||
+    completionTimeSeconds > 86400
+  ) {
+    return res.status(400).json({
+      error: 'Invalid completion delay.',
+    });
+  }
+
+  const board = {
+    id: uuid(),
+    title,
+    size,
+    completionTimeSeconds,
+    lastCompletedAt: null,
+    author: req.sessionUser.username,
+    isSample: false,
+    storage: 'database',
+    squares: body.squares.map((sq, index) => ({
+      id: index,
+      title: String(sq.title || '').trim(),
+      instructions: String(sq.instructions || ''),
+      completed: Boolean(sq.completed),
+    })),
+  };
+
+  const userBoards = getUserBoards(req.sessionUser.username);
+
+  userBoards.set(board.id, board);
+
+  return res.status(201).json({ board });
+});
+
+app.patch('/api/boards/:id', requireAuth, (req, res) => {
+  const userBoards = getUserBoards(req.sessionUser.username);
+
+  const existingBoard = userBoards.get(req.params.id);
+
+  if (!existingBoard) {
+    return res.status(404).json({
+      error: 'Board not found.',
+    });
+  }
+
+  const body = req.body || {};
+
+  const title = String(body.title ?? existingBoard.title).trim();
+
+  if (!title) {
+    return res.status(400).json({
+      error: 'Board title cannot be empty.',
+    });
+  }
+
+  const completionTimeSeconds = Number(
+    body.completionTimeSeconds ??
+    existingBoard.completionTimeSeconds
+  );
+
+  if (
+    !Number.isInteger(completionTimeSeconds) ||
+    completionTimeSeconds < 0 ||
+    completionTimeSeconds > 86400
+  ) {
+    return res.status(400).json({
+      error: 'Invalid completion delay.',
+    });
+  }
+
+  let squares = existingBoard.squares;
+
+  if (body.squares !== undefined) {
+    if (
+      !Array.isArray(body.squares) ||
+      body.squares.length !== existingBoard.size ** 2
+    ) {
+      return res.status(400).json({
+        error: 'Invalid board squares.',
+      });
+    }
+
+    squares = body.squares.map((sq, index) => ({
+      id: index,
+      title: String(sq.title || '').trim(),
+      instructions: String(sq.instructions || ''),
+      completed: Boolean(sq.completed),
+    }));
+  }
+
+  const updatedBoard = {
+    ...existingBoard,
+    title,
+    completionTimeSeconds,
+    squares,
+  };
+
+  userBoards.set(existingBoard.id, updatedBoard);
+
+  return res.json({
+    board: updatedBoard,
+  });
+});
+
 
 // Get a random inspirational quote
 app.get('/api/quote', async (req, res) => {
