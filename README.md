@@ -138,14 +138,14 @@ For this deliverable I did the following. I checked the box `[x]` and added a de
 
 For this deliverable I did the following. I checked the box `[x]` and added a description for things I completed.
 
-- [ ] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
-- [ ] **Node.js/Express HTTP service** - I did not complete this part of the deliverable.
-- [ ] **Static middleware for frontend** - I did not complete this part of the deliverable.
-- [ ] **Calls to third party endpoints** - I did not complete this part of the deliverable.
-- [ ] **Backend service endpoints** - I did not complete this part of the deliverable.
-- [ ] **Frontend calls service endpoints** - I did not complete this part of the deliverable.
-- [ ] **Supports registration, login, logout, and restricted endpoint** - I did not complete this part of the deliverable.
-- [ ] **Uses BCrypt to hash passwords** - I did not complete this part of the deliverable.
+- [X] I completed the prerequisites for this deliverable (Simon deployed, GitHub link, Git commits)
+- [X] **Node.js/Express HTTP service** - /service/index.js
+- [X] **Static middleware for frontend** - /service/index.js line 14, serve static image resource files.
+- [X] **Calls to third party endpoints** - /src/about.jsx uses a server api, which then calls API-NINJA's quotes api.
+- [X] **Backend service endpoints** - /service/index.js has multiple backend api endpoints.
+- [X] **Frontend calls service endpoints** - Done to call quotes API
+- [X] **Supports registration, login, logout, and restricted endpoint** - login.jsx and index.js are used for login. Logging in gives an Authcookie used to verify ability to see various boards.
+- [X] **Uses BCrypt to hash passwords** - Password is hashed serverside in index.js
 
 ## 🚀 DB deliverable
 
