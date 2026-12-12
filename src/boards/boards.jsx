@@ -1,17 +1,129 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import './boards.css';
+
+const GUEST_BOARDS_KEY = 'beboard_guest_boards';
+
+function isSampleBoard(board) {
+  return Boolean(
+    board?.isSample ||
+      String(board?.author || '').trim().toLowerCase() === 'beboard'
+  );
+}
+
+function readGuestBoardsFromStorage() {
+  try {
+    const raw = localStorage.getItem(GUEST_BOARDS_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((b) => b && !isSampleBoard(b)) : [];
+  } catch (error) {
+    console.error('Failed to read guest boards from localStorage:', error);
+    return [];
+  }
+}
+
+function writeGuestBoardsToStorage(guestBoards) {
+  try {
+    const sanitized = guestBoards.filter((b) => b && !isSampleBoard(b));
+    localStorage.setItem(GUEST_BOARDS_KEY, JSON.stringify(sanitized));
+  } catch (error) {
+    console.error('Failed to save guest boards to localStorage:', error);
+  }
+}
 
 export function Boards() {
   const { boards, activeBoard, selectBoard, updateBoard, createEmptyBoard, currentUser } =
     useApp();
   const navigate = useNavigate();
 
+  const isSignedInUser =
+    Boolean(currentUser?.username) &&
+    currentUser.username.trim().toLowerCase() !== 'guest';
+
+  const [serverBoards, setServerBoards] = useState([]);
+  const [guestBoards, setGuestBoards] = useState(() => readGuestBoardsFromStorage());
   const [editingBoardId, setEditingBoardId] = useState(null);
   const [draftTitle, setDraftTitle] = useState('');
   const [draftCooldown, setDraftCooldown] = useState(60);
   const [draftSquares, setDraftSquares] = useState([]);
+
+  // Persist guest boards to localStorage whenever guestBoards changes
+  useEffect(() => {
+    writeGuestBoardsToStorage(guestBoards);
+  }, [guestBoards]);
+
+  // Fetch BeBoard sample boards + signed-in user's own boards from backend
+  useEffect(() => {
+    let active = true;
+
+    async function fetchBoardsFromService() {
+      try {
+        const res = await fetch('/api/boards', {
+          method: 'GET',
+          credentials: 'include',
+        });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (active && Array.isArray(data.boards)) {
+          setServerBoards(data.boards);
+        }
+      } catch {
+        // Keep context/localStorage boards if backend is not yet reachable
+      }
+    }
+
+    fetchBoardsFromService();
+    return () => {
+      active = false;
+    };
+  }, [currentUser]);
+
+  const visibleBoards = useMemo(() => {
+    const contextBoards = Array.isArray(boards) ? boards : [];
+    const apiBoards = Array.isArray(serverBoards) ? serverBoards : [];
+
+    // Include any non-sample boards from AppContext when in guest/unsigned mode
+    // so guest-created boards always appear and persist in localStorage.
+    const guestMerged = new Map();
+    for (const gb of guestBoards) {
+      if (gb?.id && !isSampleBoard(gb)) {
+        guestMerged.set(gb.id, { ...gb, author: 'guest', storage: 'localStorage' });
+      }
+    }
+    if (!isSignedInUser) {
+      for (const cb of contextBoards) {
+        if (
+          cb?.id &&
+          !isSampleBoard(cb) &&
+          (!cb.author || cb.author.trim().toLowerCase() === 'guest')
+        ) {
+          guestMerged.set(cb.id, { ...cb, author: 'guest', storage: 'localStorage' });
+        }
+      }
+    }
+
+    const combined = [
+      ...contextBoards,
+      ...apiBoards,
+      ...Array.from(guestMerged.values()),
+    ];
+
+    const dedupedById = new Map();
+    for (const board of combined) {
+      if (!board || !board.id) continue;
+      dedupedById.set(board.id, board);
+    }
+
+    return Array.from(dedupedById.values()).filter((board) => {
+      if (isSampleBoard(board)) return true;
+      if (isSignedInUser) {
+        return board.author === currentUser.username;
+      }
+      return guestMerged.has(board.id);
+    });
+  }, [boards, serverBoards, guestBoards, isSignedInUser, currentUser]);
 
   const handlePlay = (boardId) => {
     selectBoard(boardId);
@@ -32,13 +144,73 @@ export function Boards() {
     );
   };
 
-  const handleCreateEmptyBoard = () => {
+  const handleCreateEmptyBoard = async () => {
     const emptyBoard = createEmptyBoard({
-      title: `New Board ${boards.length + 1}`,
+      title: `New Board ${visibleBoards.length + 1}`,
       size: 5,
       completionTimeSeconds: 60,
     });
-    handleOpenEdit(emptyBoard);
+
+    if (isSignedInUser) {
+      const signedInBoard = {
+        ...emptyBoard,
+        id: emptyBoard?.id || `board-${Date.now()}`,
+        author: currentUser.username,
+        isSample: false,
+        storage: 'database',
+      };
+
+      // TODO (Database): Store boards created by signed-in users on the server database
+      // via POST /api/boards (backed by database queries instead of localStorage).
+      try {
+        const res = await fetch('/api/boards', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(signedInBoard),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const saved = data.board || signedInBoard;
+          setServerBoards((prev) => [...prev, saved]);
+          handleOpenEdit(saved);
+          return;
+        }
+      } catch (error) {
+        console.error('Failed to save signed-in board to server:', error);
+      }
+
+      setServerBoards((prev) => [...prev, signedInBoard]);
+      handleOpenEdit(signedInBoard);
+      return;
+    }
+
+    // Guest / unsigned boards stay in localStorage and are NOT sent to the server database.
+    const localGuestBoard = {
+      ...(emptyBoard || {}),
+      id: emptyBoard?.id || `guest-${Date.now()}`,
+      title: emptyBoard?.title || `New Board ${visibleBoards.length + 1}`,
+      size: emptyBoard?.size || 5,
+      completionTimeSeconds: emptyBoard?.completionTimeSeconds ?? 60,
+      squares: Array.isArray(emptyBoard?.squares)
+        ? emptyBoard.squares
+        : Array.from({ length: 25 }, (_, i) => ({
+            id: i + 1,
+            title: `Square ${i + 1}`,
+            instructions: '',
+            completed: false,
+          })),
+      author: 'guest',
+      isSample: false,
+      storage: 'localStorage',
+    };
+
+    setGuestBoards((prev) => {
+      const next = [...prev, localGuestBoard];
+      writeGuestBoardsToStorage(next);
+      return next;
+    });
+    handleOpenEdit(localGuestBoard);
   };
 
   const handleCancelEdit = () => {
@@ -52,14 +224,14 @@ export function Boards() {
     );
   };
 
-  const handleSaveEdit = (e) => {
+  const handleSaveEdit = async (e) => {
     e.preventDefault();
     if (!editingBoardId) return;
 
     const trimmedTitle = draftTitle.trim();
     if (!trimmedTitle) return;
 
-    updateBoard(editingBoardId, {
+    const patchPayload = {
       title: trimmedTitle,
       completionTimeSeconds: draftCooldown,
       squares: draftSquares.map((sq, index) => ({
@@ -67,7 +239,42 @@ export function Boards() {
         title: sq.title.trim() || `Square ${index + 1}`,
         instructions: sq.instructions ?? '',
       })),
-    });
+    };
+
+    updateBoard(editingBoardId, patchPayload);
+
+    if (isSignedInUser) {
+      // TODO (Database): Persist updated signed-in user board fields in the server database.
+      try {
+        const res = await fetch(`/api/boards/${editingBoardId}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify(patchPayload),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.board) {
+            setServerBoards((prev) =>
+              prev.map((b) => (b.id === editingBoardId ? data.board : b))
+            );
+          }
+        }
+      } catch (error) {
+        console.error('Failed to update signed-in board on server:', error);
+      }
+    } else {
+      // Guest boards stay in localStorage only
+      setGuestBoards((prev) => {
+        const next = prev.map((b) =>
+          b.id === editingBoardId
+            ? { ...b, ...patchPayload, author: 'guest', storage: 'localStorage' }
+            : b
+        );
+        writeGuestBoardsToStorage(next);
+        return next;
+      });
+    }
 
     setEditingBoardId(null);
     setDraftSquares([]);
@@ -93,9 +300,14 @@ export function Boards() {
       </div>
 
       <div className="boards-grid">
-        {boards.map((board) => {
+        {visibleBoards.map((board) => {
           const isActive = activeBoard?.id === board.id;
-          const isOwner = currentUser && board.author === currentUser.username;
+          const isSample = isSampleBoard(board);
+          const isOwner =
+            !isSample &&
+            isSignedInUser &&
+            board.author === currentUser.username;
+          const canEdit = isOwner || (!isSignedInUser && !isSample);
           const completedCount = board.squares.filter((sq) => sq.completed).length;
           const cooldown = board.completionTimeSeconds ?? 60;
 
@@ -129,7 +341,7 @@ export function Boards() {
                   Play
                 </button>
 
-                {isOwner && (
+                {canEdit && (
                   <button
                     type="button"
                     className="btn-calm btn-edit-board"
@@ -139,7 +351,6 @@ export function Boards() {
                   </button>
                 )}
               </div>
-
             </article>
           );
         })}
